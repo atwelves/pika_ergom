@@ -1,5 +1,6 @@
 import xarray as xr
 import numpy as np
+import ast
 
 def configure():
     global run_id
@@ -12,10 +13,16 @@ def configure():
     wind_file          = 'physics/wind_Utö_2020.csv'
     global solar_file
     solar_file         = 'physics/shortwave_Utö_2020.csv'
+    global initial_datetime
+    initial_datetime   = np.datetime64("2020-01-01")
+    global final_datetime
+    final_datetime     = np.datetime64("2021-01-01")
     global start_date    
-    start_date         = (dt.date(2020,1,1) - dt.date(1899,12,30)).days  # start date
+    start_date         = (initial_datetime - np.datetime64("1899-12-31")).astype(int)
+    start_date         = ast.literal_eval(str(start_date))
     global end_date
-    end_date           = (dt.date(2020,12,31) - dt.date(1899,12,30)).days  # final date  
+    end_date           = (final_datetime   - np.datetime64("1899-12-31")).astype(int)
+    end_date           = ast.literal_eval(str(end_date))
     global repeated_runs
     repeated_runs      = 1                    # how often the same forcing period is repeated
     global timestep
@@ -49,5 +56,5 @@ def configure():
     ### ~~~ pika-ERGOM ~~~ 
     
     global release_dates                      # List of dates at which to release Lagrangian particles from phytoplankton bloom
-    release_dates = [(dt.date(2020,7,15) - dt.date(1899,12,30)).days,
-                     (dt.date(2020,9,1)  - dt.date(1899,12,30)).days]
+    release_dates = [(dt.date(2020,7,15) - dt.date(1899,12,31)).days,
+                     (dt.date(2020,9,1)  - dt.date(1899,12,31)).days]

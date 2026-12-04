@@ -67,7 +67,7 @@ for k in range(1,kmax):
     cellheights[k] = 2*(depths[k] - ch)
     ch = depths[k] + 0.5*cellheights[k]
 forcing_days = ds.time.values 
-forcing_days = forcing_days - np.datetime64('1899-12-30')
+forcing_days = forcing_days - np.datetime64('1899-12-31')
 forcing_days = forcing_days.astype('timedelta64[D]').astype(int)
 depths = np.squeeze(depths[:kmax])
 cellheights = np.squeeze(cellheights[:kmax])
@@ -146,8 +146,9 @@ forcing_scalar_light_at_top = 0
 forcing_scalar_wind         = 0
 counter = -1 # assumes hourly weather input and time step
 # do the timestep
-while current_date < repeated_runs*(end_date-start_date)+start_date:
-    
+
+while current_date < repeated_runs*(end_date-start_date)+start_date - timestep:
+     
     # Load temperature, salinity and mixed layer depth from hydrodynamic model output
     # Temperature profile
     forcing_vector_temperature, forcing_day_temperature , forcing_index_temperature = load_profiles.load_profiles(forcing_matrix_temperature,current_date,forcing_day_temperature,forcing_index_temperature,kmax)
@@ -252,7 +253,7 @@ while current_date < repeated_runs*(end_date-start_date)+start_date:
 # Write a limited number of variables to netcdf
 
 # Time axis
-time  = pd.date_range("2020-01-01", periods=365)
+time  = np.arange(initial_datetime, final_datetime, dtype='datetime64[D]')
 # Depth axis
 depth = depths
 
