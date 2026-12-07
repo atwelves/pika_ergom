@@ -92,9 +92,9 @@ def load_vector(filename):
     return(np.loadtxt(filename,usecols=range(5),comments='%'))
 
 # Downward flux of shortwave light at sea surface [W/m2]
-forcing_matrix_light_at_top  = pd.read_csv(solar_file,header=0,usecols=[5])
+forcing_matrix_light_at_top  = pd.read_csv(solar_file,header=0,usecols=[5]).values
 # Wind speed [m/s]
-forcing_matrix_wind  = pd.read_csv(wind_file,header=0,usecols=[5])
+forcing_matrix_wind  = pd.read_csv(wind_file,header=0,usecols=[5]).values
 
 # Bottom stress [N/m2]
 forcing_matrix_bottom_stress = load_vector('physics/bottom_stress.txt')
