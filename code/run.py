@@ -53,12 +53,21 @@ for i in range(max_output_index):
 
 print('  loading physical forcing')
 
-# Specify number of vertical levels
-kmax = 18
-
 # open file for ocean physics
 ds             = xr.open_dataset(oce_phys_file)
 depths         = ds.depth.values
+
+# Temperature profile [deg. C]
+forcing_matrix_temperature   = ds.thetao.values
+# Salinity profile [psu]
+forcing_matrix_salinity   = ds.so.values
+# Mixed layer depth [m]
+forcing_matrix_mld        = ds.mlotst.values
+
+# calculate kmax
+kmax = np.count_nonzero(~np.isnan(forcing_matrix_temperature[0,:]))
+print('kmax={}'.format(kmax))
+
 # calculate cell heights from depths
 cellheights    = np.zeros((kmax))
 cellheights[0] = 2*depths[0]
@@ -81,13 +90,6 @@ def load_matrix(filename):
     return(input_matrix)
 def load_vector(filename):
     return(np.loadtxt(filename,usecols=range(5),comments='%'))
-
-# Temperature profile [deg. C]
-forcing_matrix_temperature   = ds.thetao.values 
-# Salinity profile [psu]
-forcing_matrix_salinity   = ds.so.values
-# Mixed layer depth [m]
-forcing_matrix_mld        = ds.mlotst.values
 
 # Downward flux of shortwave light at sea surface [W/m2]
 forcing_matrix_light_at_top  = pd.read_csv(solar_file,header=0,usecols=[5])
