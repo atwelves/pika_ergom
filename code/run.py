@@ -194,7 +194,7 @@ while current_date < repeated_runs*(end_date-start_date)+start_date - timestep:
     #forcing_scalar_opacity, forcing_scalar_opacity , forcing_index_opacity         = load_profiles.load_profiles(forcing_matrix_opacity,current_date,forcing_day_opacity,forcing_index_opacity,kmax)
 
     # light calculation
-    zenith = sunpos(dt.datetime(1899, 12, 30) + dt.timedelta(days=current_date),location_latitude,location_longitude,0)[1]
+    zenith = sunpos(dt.datetime(1899, 12, 31) + dt.timedelta(days=current_date),location_latitude,location_longitude,0)[1]
     # Convert a possible one-element array to a scalar
     zenith = np.asarray(zenith).item()
     forcing_scalar_zenith_angle = zenith*np.pi/180

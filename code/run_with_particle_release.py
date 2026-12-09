@@ -57,12 +57,21 @@ for i in range(max_output_index):
 
 print('  loading physical forcing')
 
-# Specify number of vertical levels
-kmax = 18
-
 # open file for ocean physics
 ds             = xr.open_dataset(oce_phys_file)
 depths         = ds.depth.values
+
+# Temperature profile [deg. C]
+forcing_matrix_temperature   = ds.thetao.values 
+# Salinity profile [psu]
+forcing_matrix_salinity   = ds.so.values
+# Mixed layer depth [m]
+forcing_matrix_mld        = ds.mlotst.values
+
+# calculate kmax
+kmax = np.count_nonzero(~np.isnan(forcing_matrix_temperature[0,:]))
+print('kmax={}'.format(kmax))
+
 # calculate cell heights from depths
 cellheights    = np.zeros((kmax))
 cellheights[0] = 2*depths[0]
@@ -70,8 +79,8 @@ ch             = np.copy(cellheights[0])
 for k in range(1,kmax):
     cellheights[k] = 2*(depths[k] - ch)
     ch = depths[k] + 0.5*cellheights[k]
-forcing_days = ds.time.values 
-forcing_days = forcing_days - np.datetime64('1899-12-30')
+forcing_days = ds.time.values
+forcing_days = forcing_days - np.datetime64('1899-12-31')
 forcing_days = forcing_days.astype('timedelta64[D]').astype(int)
 depths = np.squeeze(depths[:kmax])
 cellheights = np.squeeze(cellheights[:kmax])
@@ -87,17 +96,23 @@ def load_matrix(filename):
 def load_vector(filename):
     return(np.loadtxt(filename,usecols=range(5),comments='%'))
 
-# Temperature profile [deg. C]
-forcing_matrix_temperature   = ds.thetao.values 
-# Salinity profile [psu]
-forcing_matrix_salinity   = ds.so.values
-# Mixed layer depth [m]
-forcing_matrix_mld        = ds.mlotst.values
-
 # Downward flux of shortwave light at sea surface [W/m2]
-forcing_matrix_light_at_top  = pd.read_csv(solar_file,header=0,usecols=[5])
+if solar_file[-3:] == 'csv':
+    forcing_matrix_light_at_top  = pd.read_csv(solar_file,header=0,usecols=[5]).values
+elif solar_file[-2:] == 'nc':
+    ds_solar = xr.open_dataarray(solar_file)
+    forcing_matrix_light_at_top  = ds_solar.values
+else:
+    print('!!! solar file format not recognised !!!')
+
 # Wind speed [m/s]
-forcing_matrix_wind  = pd.read_csv(wind_file,header=0,usecols=[5])
+if wind_file[-3:] == 'csv':
+    forcing_matrix_wind  = pd.read_csv(wind_file,header=0,usecols=[5]).values
+elif wind_file[-2:] == 'nc':
+    ds_wind = xr.open_dataarray(wind_file)
+    forcing_matrix_wind  = ds_wind.values
+else:
+    print('!!! wind file format not recognised !!!')
 
 # Bottom stress [N/m2]
 forcing_matrix_bottom_stress = load_vector('physics/bottom_stress.txt')
@@ -151,7 +166,7 @@ forcing_scalar_light_at_top = 0
 forcing_scalar_wind         = 0
 counter = -1 # assumes hourly weather input and time step
 # do the timestep
-while current_date < repeated_runs*(end_date-start_date)+start_date:
+while current_date < repeated_runs*(end_date-start_date)+start_date - timestep:
        
     # Load temperature, salinity and mixed layer depth from hydrodynamic model output
     # Temperature profile
@@ -183,7 +198,9 @@ while current_date < repeated_runs*(end_date-start_date)+start_date:
     #forcing_scalar_opacity, forcing_scalar_opacity , forcing_index_opacity         = load_profiles.load_profiles(forcing_matrix_opacity,current_date,forcing_day_opacity,forcing_index_opacity,kmax)
 
     # light calculation
-    zenith = sunpos(dt.datetime(1899, 12, 30) + dt.timedelta(days=current_date),location_latitude,location_longitude,0)[1]
+    zenith = sunpos(dt.datetime(1899, 12, 31) + dt.timedelta(days=current_date),location_latitude,location_longitude,0)[1]
+    # Convert a possible one-element array to a scalar
+    zenith = np.asarray(zenith).item()
     forcing_scalar_zenith_angle = zenith*np.pi/180
 
     cgt_calc_opacity_bio()
@@ -264,7 +281,7 @@ while current_date < repeated_runs*(end_date-start_date)+start_date:
 # Write a limited number of variables to netcdf
 
 # Time axis
-time  = pd.date_range("2020-01-01", periods=365)
+time  = np.arange(initial_datetime, final_datetime, dtype='datetime64[D]')
 # Depth axis
 depth = depths
 
@@ -318,6 +335,12 @@ da = xr.DataArray(data=output_t_cya,dims=["time","depth"],coords=dict(time=time,
 da.to_netcdf('{}_cya.nc'.format(run_id))
 print('{}_cya.nc'.format(run_id))
 
+# Zooplankton (mol kg⁻¹)
+output_t_zoo = output_t_zoo
+da = xr.DataArray(data=output_t_zoo,dims=["time","depth"],coords=dict(time=time,depth=depth),attrs=dict(units="mol kg⁻¹",),)
+da.to_netcdf('{}_zoo.nc'.format(run_id))
+print('{}_zoo.nc'.format(run_id))
+
 # Chlorophyll-a (mg m⁻³)
 output_t_chl = 2e6*(output_t_spp + output_t_lpp + output_t_cya)
 da = xr.DataArray(data=output_t_chl,dims=["time","depth"],coords=dict(time=time,depth=depth),attrs=dict(units="mg m⁻³",),)
@@ -335,3 +358,8 @@ da = xr.DataArray(data=output_t_det,dims=["time","depth"],coords=dict(time=time,
 da.to_netcdf('{}_det.nc'.format(run_id))
 print('{}_det.nc'.format(run_id))
 
+# DIC
+output_t_dic = output_t_dic*1e6
+da = xr.DataArray(data=output_t_dic,dims=["time","depth"],coords=dict(time=time,depth=depth),attrs=dict(units="mmol m⁻³",),)
+da.to_netcdf('{}_dic.nc'.format(run_id))
+print('{}_dic.nc'.format(run_id))
