@@ -33,7 +33,7 @@ for name in run_id:
     # read time axis
     pika_time  = ds.time.values
     # plot iteration as time series
-    plt.plot(pika_time,12*6.625e6*pika,label='pika-ergom_{}'.format(name),color=colors[i])
+    plt.plot(pika_time,12*6.625e6*pika,label='diatoms',color=colors[i])
 
     # Small phytoplankton (dinoflagellates)
     ds         = xr.open_dataarray('{}_spp.nc'.format(name)).sel(depth=dpt,method='nearest')
@@ -43,7 +43,7 @@ for name in run_id:
     # read time axis
     pika_time  = ds.time.values
     # plot iteration as time series
-    plt.plot(pika_time,12*6.625e6*pika,color=colors[i],linestyle='--')
+    plt.plot(pika_time,12*6.625e6*pika,label='dinoflagellates',color=colors[i],linestyle='--')
 
     # Small phytoplankton (dinoflagellates)
     ds         = xr.open_dataarray('{}_cya.nc'.format(name)).sel(depth=dpt,method='nearest')
@@ -53,7 +53,7 @@ for name in run_id:
     # read time axis
     pika_time  = ds.time.values
     # plot iteration as time series
-    plt.plot(pika_time,12*6.625e6*pika,color=colors[i],linestyle=':')
+    plt.plot(pika_time,12*6.625e6*pika,label='cyanobacteria',color=colors[i],linestyle=':')
 
 plt.ylabel('{}'.format(units))
 plt.title('Depth = {0:.1f}m'.format(real_depth))
