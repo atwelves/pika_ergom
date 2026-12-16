@@ -68,6 +68,13 @@ forcing_matrix_mld        = ds.mlotst.values
 kmax = np.count_nonzero(~np.isnan(forcing_matrix_temperature[0,:]))
 print('kmax={}'.format(kmax))
 
+# Fill levels deeper than kmax...
+if kmax < kmax_min:
+    for fill_k in range(kmax,kmax_min):
+        forcing_matrix_temperature[:,fill_k] = forcing_matrix_temperature[:,kmax-1]
+        forcing_matrix_salinity[:,fill_k] = forcing_matrix_salinity[:,kmax-1]
+    kmax = kmax_min
+
 # calculate cell heights from depths
 cellheights    = np.zeros((kmax))
 cellheights[0] = 2*depths[0]
