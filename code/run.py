@@ -243,16 +243,17 @@ while current_date < repeated_runs*(end_date-start_date)+start_date - timestep:
     cgt_mixing_timestep()
     
     # check if output needs to be saved in final array
-    if current_date*(1.0+1.0e-10) >= current_output_date + output_interval:
+    if current_date*(1.0+1.0e-10) + timestep >= current_output_date + output_interval:
+        print('day',current_output_index+1)
         # do the output of physics
-        output_temperature[current_output_index,:] = output_vector_temperature /output_count
-        output_salinity[current_output_index,:]    = output_vector_salinity    /output_count
-        output_opacity[current_output_index,:]     = output_vector_opacity     /output_count
-        output_light[current_output_index,:]       = output_vector_light       /output_count            
-        output_diffusivity[current_output_index,:] = output_vector_diffusivity /output_count            
-        output_light_at_top[current_output_index]  = output_scalar_light_at_top   /output_count
-        output_bottom_stress[current_output_index] = output_scalar_bottom_stress  /output_count
-        output_zenith_angle[current_output_index]  = output_scalar_zenith_angle   /output_count
+        output_temperature[current_output_index,:] = forcing_vector_temperature 
+        output_salinity[current_output_index,:]    = forcing_vector_salinity
+        output_opacity[current_output_index,:]     = forcing_vector_opacity 
+        output_light[current_output_index,:]       = forcing_vector_light                 
+        output_diffusivity[current_output_index,:] = forcing_vector_diffusivity          
+        output_light_at_top[current_output_index]  = forcing_scalar_light_at_top 
+        output_bottom_stress[current_output_index] = forcing_scalar_bottom_stress 
+        output_zenith_angle[current_output_index]  = forcing_scalar_zenith_angle
         # reset temporary physics output values
         output_vector_temperature   = np.zeros(kmax)
         output_vector_salinity      = np.zeros(kmax)
@@ -364,3 +365,7 @@ da = xr.DataArray(data=output_t_dic,dims=["time","depth"],coords=dict(time=time,
 da.to_netcdf('{}_dic.nc'.format(run_id))
 print('{}_dic.nc'.format(run_id))
 
+# temperature
+da = xr.DataArray(data=output_temperature,dims=["time","depth"],coords=dict(time=time,depth=depth),attrs=dict(units="mmol m⁻³",),)
+da.to_netcdf('{}_temp.nc'.format(run_id))
+print('{}_temp.nc'.format(run_id))
