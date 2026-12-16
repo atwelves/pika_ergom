@@ -294,10 +294,16 @@ da.to_netcdf('{}_po4.nc'.format(run_id))
 print('{}_po4.nc'.format(run_id))
 
 # DOP (mmol m⁻³)
-output_t_po4 = output_t_po4*1e6
+output_t_dop = output_t_dop*1e6
 da = xr.DataArray(data=output_t_dop,dims=["time","depth"],coords=dict(time=time,depth=depth),attrs=dict(units="mmol m⁻³",),)
 da.to_netcdf('{}_dop.nc'.format(run_id))
 print('{}_dop.nc'.format(run_id))
+
+# DON (mmol m⁻³)
+output_t_don = output_t_don*1e6
+da = xr.DataArray(data=output_t_don,dims=["time","depth"],coords=dict(time=time,depth=depth),attrs=dict(units="mmol m⁻³",),)
+da.to_netcdf('{}_don.nc'.format(run_id))
+print('{}_don.nc'.format(run_id))
 
 # Nitrate (mmol m⁻³)
 output_t_no3 = output_t_no3*1e6
