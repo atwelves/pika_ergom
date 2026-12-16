@@ -13,6 +13,8 @@ def configure():
     wind_file          = 'physics/wind_Utö_2020.csv'
     global solar_file
     solar_file         = 'physics/shortwave_Utö_2020.csv'
+    global kmax_min
+    kmax_min           = 15                   # Specify minimum number of vertical levels
     global initial_datetime
     initial_datetime   = np.datetime64("2020-01-01")
     global final_datetime
