@@ -7,9 +7,9 @@ def cgt_init_tracers():
 
     # read in some initial conditions from reanalysis:
 
-    import xarray as xr
-    ds = xr.open_dataset(bgc_input_file)
-    print(ds)
+#    import xarray as xr
+#    ds = xr.open_dataset(bgc_input_file)
+#    print(ds)
 
 #    global tracer_vector_t_o2
 #    tracer_vector_t_o2            = ds.o2.isel(time=0).values
@@ -76,13 +76,13 @@ def cgt_init_tracers():
 
     # try initialiszing nutrients constant
     global tracer_vector_t_no3
-    tracer_vector_t_no3            = np.full(kmax,76*1e-6/14)
+    tracer_vector_t_no3            = np.full(kmax,630*1e-6/14)
     global tracer_vector_t_po4
-    tracer_vector_t_po4            = np.full(kmax,22*1e-6/31)
+    tracer_vector_t_po4            = np.full(kmax,18*1e-6/31)
     global tracer_vector_t_o2
     tracer_vector_t_o2            = np.full(kmax,12*1e-3/32)
     global tracer_vector_t_nh4
-    tracer_vector_t_nh4           = np.full(kmax,0.0)
+    tracer_vector_t_nh4           = np.full(kmax,7*1e-6/14)
 
     global tracer_vector_t_sul          
     tracer_vector_t_sul           = np.full(kmax,0.0)

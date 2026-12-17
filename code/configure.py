@@ -5,20 +5,20 @@ import ast
 def configure():
     global run_id
     run_id             = 'ctrl'
-    global bgc_input_file
-    bgc_input_file     = 'init/cmems_station_Utö_bgc_2020.nc'
+    #global bgc_input_file
+    #bgc_input_file     = 'init/cmems_station_Utö_bgc_2020.nc'
     global oce_phys_file
-    oce_phys_file    = 'physics/cmems_station_Utö_2020.nc'
+    oce_phys_file    = 'physics/halikonlahti_processed.nc'
     global wind_file
-    wind_file          = 'physics/wind_Utö_2020.csv'
+    wind_file          = 'physics/kemiö_wind.nc'
     global solar_file
-    solar_file         = 'physics/shortwave_Utö_2020.csv'
+    solar_file         = 'physics/turku_shortwave.nc'
     global kmax_min
     kmax_min           = 15                   # Specify minimum number of vertical levels
     global initial_datetime
-    initial_datetime   = np.datetime64("2020-01-01")
+    initial_datetime   = np.datetime64("2025-03-25")
     global final_datetime
-    final_datetime     = np.datetime64("2021-01-01")
+    final_datetime     = np.datetime64("2026-01-01")
     global start_date    
     start_date         = (initial_datetime - np.datetime64("1899-12-31")).astype(int)
     start_date         = ast.literal_eval(str(start_date))
@@ -58,5 +58,5 @@ def configure():
     ### ~~~ pika-ERGOM ~~~ 
     
     global release_dates                      # List of dates at which to release Lagrangian particles from phytoplankton bloom
-    release_dates = [(dt.date(2020,7,15) - dt.date(1899,12,31)).days,
-                     (dt.date(2020,9,1)  - dt.date(1899,12,31)).days]
+    release_dates = [(dt.date(2025,7,15) - dt.date(1899,12,31)).days,
+                     (dt.date(2025,9,1)  - dt.date(1899,12,31)).days]
