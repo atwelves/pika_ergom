@@ -8,9 +8,11 @@ Running a coupled hydrodynamic-biogeochemical model typically takes many times l
 
 This repository contains a modified version of the standalone Python-based application of the Ecological ReGional Ocean Model ERGOM.  The original Python code (and code templates) can be found at https://git.iow.de/ERGOM/Templates/src/branch/kpar-cdom/1d_python.  So far (10.07.2026) only the code itself has been edited at FMI, and thus the code templates are out of date and shouldn't be used.
 
-Inside the _code_ directory there are two further sub-directories, _init_ and _physics_, providing initial biogeochemical conditions and physical forcing respectively.  The textfiles contained within were obtained from Hagen Radtke at the Leibniz Institute for Baltic Sea Research (IOW), and were used for initial testing.  Subsequently, the initial conditions and forcing have been updated at FMI as detailed below.
+Inside the _code_ directory there are two further sub-directories, _init_ and _physics_, providing initial biogeochemical conditions and physical forcing respectively.  The textfiles contained within were obtained from Hagen Radtke at the Leibniz Institute for Baltic Sea Research (IOW), and were used for initial testing.  Subsequently, the initial conditions and forcing have been updated at FMI as detailed below.  Each branch comes with default settings, but the model system can in principle be applied at any location where inputs for temperature, salinity, mixed layer depth, wind and solar radiation can be obtained.
 
-When run 'out-the-box', **pika-ERGOM** simulates 2020 conditions close to Utö in the Archipelago Sea (https://en-beta.ilmatieteenlaitos.fi/uto).  It can in principle be applied at any location where inputs for temperature, salinity, mixed layer depth, wind and solar radiation can be obtained.
+# --- What is in this branch? --- #
+
+When run out-the-box, the **Utö** branch simulates a full year (2020) at a point close to Utö in the Archipelago Sea (https://en-beta.ilmatieteenlaitos.fi/uto).  Temperature and salinity profiles, as well as mixed layer depth, are extracted from BALMFC reanalysis, whilst wind and solar radiation are from the Utö weather station.  Initial conditions are based on January 2020 measurements taken at station IU7.
 
 # --- What is ERGOM? --- #
 
@@ -36,7 +38,7 @@ with the inclusion of a new constant K_sink, currently set to 0.5 K/m.
 
 # --- Instructions for basic use --- #
 
-Once you have cloned this repository, no futher preparation steps are needed to make your first **pika-ERGOM** run.  Simply go to the code directory and execute
+Once you have cloned this repository, no further preparation steps are needed to make your first **pika-ERGOM** run.  Simply go to the code directory and execute
 
 **python run.py**
 
