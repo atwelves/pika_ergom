@@ -4,15 +4,16 @@ import ast
 
 def configure():
     global run_id
-    run_id             = 'ctrl'
+    run_id             = '/scratch/project_2012773/twelves/pika-ergom-boundary/test_iterj'
     global bgc_input_file
-    bgc_input_file     = 'init/cmems_station_Utö_bgc_2020.nc'
+    bgc_input_file     = 'init/init_LL12_2020.nc'
     global oce_phys_file
-    oce_phys_file    = 'physics/cmems_station_Utö_2020.nc'
+    oce_phys_file    = '/scratch/project_2012773/twelves/forcing/gof_bnd_iterj.nc'
     global wind_file
-    wind_file          = 'physics/wind_Utö_2020.csv'
+    wind_file          = '/scratch/project_2012773/twelves/forcing/gof_winds_iterj.nc'
     global solar_file
-    solar_file         = 'physics/shortwave_Utö_2020.csv'
+    solar_file         = '/scratch/project_2012773/twelves/forcing/gof_shortwave_iterj.nc'
+    # minimum kmax
     global kmax_min
     kmax_min           = 15                   # Specify minimum number of vertical levels
     global initial_datetime
